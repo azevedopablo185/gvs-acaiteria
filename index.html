@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#45133c">
+  <meta name="description" content="Monte seu pedido de açaí da GVS e envie pelo WhatsApp.">
+  <title>GVS Açaí | Seu momento, do seu jeito</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="GVS Açaí, início">
+      <span class="brand-mark" aria-hidden="true">gvs</span>
+      <span class="brand-name">GVS <span>AÇAÍ</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#como-pedir">Como pedir</a>
+    </nav>
+    <button class="cart-trigger" id="cartButton" type="button" aria-label="Abrir sacola, 0 itens">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Zm4 0a3 3 0 0 1 6 0" /></svg>
+      <span class="cart-trigger-label">Minha sacola</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> AÇAÍ FEITO DO SEU JEITO</span>
+        <h1>Seu momento<br>merece <span>GVS.</span></h1>
+        <p>Frutas fresquinhas, cremosidade de verdade e combinações que são a sua cara.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#cardapio">Explorar cardápio <span aria-hidden="true">→</span></a>
+          <span class="hero-note">Peça agora pelo WhatsApp</span>
+        </div>
+        <div class="hero-perks">
+          <span><span aria-hidden="true">✦</span> Feito na hora</span>
+          <span><span aria-hidden="true">♡</span> Do seu jeito</span>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Ilustração de uma tigela de açaí com frutas">
+        <span class="art-sparkle sparkle-one">✦</span>
+        <span class="art-sparkle sparkle-two">✧</span>
+        <span class="art-fruit fruit-one"></span>
+        <span class="art-fruit fruit-two"></span>
+        <div class="bowl-shadow"></div>
+        <div class="bowl">
+          <div class="bowl-top">
+            <span class="topping topping-one"></span>
+            <span class="topping topping-two"></span>
+            <span class="topping topping-three"></span>
+            <span class="topping topping-four"></span>
+            <span class="topping topping-five"></span>
+            <span class="topping topping-six"></span>
+            <span class="topping topping-seven"></span>
+          </div>
+          <div class="bowl-side"><span>GVS</span></div>
+        </div>
+        <span class="art-caption">açaí & boas vibrações</span>
+      </div>
+      <a class="scroll-cue" href="#cardapio" aria-label="Ir para o cardápio">↓</a>
+    </section>
+
+    <section class="menu-section section-wrap" id="cardapio">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow eyebrow-dark">ESCOLHA SEU FAVORITO</span>
+          <h2>Um cardápio<br class="mobile-break"> <span>cheio de alegria.</span></h2>
+        </div>
+        <p>Do clássico ao caprichado: tem GVS para todos os momentos.</p>
+      </div>
+      <div class="menu-toolbar">
+        <div class="filter-list" id="categoryFilters" role="group" aria-label="Filtrar cardápio"></div>
+        <button class="customize-shortcut" id="customizeShortcut" type="button">
+          <span aria-hidden="true">＋</span> Monte o seu
+        </button>
+      </div>
+      <p class="menu-notice">Cardápio e preços demonstrativos — confirme os valores atualizados pelo WhatsApp.</p>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="how-section" id="como-pedir">
+      <div class="section-wrap how-inner">
+        <div class="how-copy">
+          <span class="eyebrow eyebrow-dark">FÁCIL ASSIM</span>
+          <h2>Seu açaí favorito<br><span>a poucos cliques.</span></h2>
+          <p>Escolha, personalize e mande seu pedido. A GVS confirma tudo com você pelo WhatsApp.</p>
+        </div>
+        <ol class="steps">
+          <li><span class="step-number">01</span><div><strong>Escolha seus açaís</strong><p>Adicione seus favoritos à sacola.</p></div></li>
+          <li><span class="step-number">02</span><div><strong>Conte como prefere</strong><p>Informe entrega ou retirada e a forma de pagamento.</p></div></li>
+          <li><span class="step-number">03</span><div><strong>Envie pelo WhatsApp</strong><p>A loja confirma disponibilidade, entrega e valor final.</p></div></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand-footer" href="#inicio"><span class="brand-mark" aria-hidden="true">gvs</span><span class="brand-name">GVS <span>AÇAÍ</span></span></a>
+    <p>Feito com carinho, do nosso jeito para o seu.</p>
+    <span>© <span id="currentYear"></span> GVS Açaí</span>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="drawer-header">
+      <div><span class="eyebrow eyebrow-dark">SEU PEDIDO</span><h2 id="cartTitle">Minha sacola</h2></div>
+      <button class="icon-button" id="closeCart" type="button" aria-label="Fechar sacola">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-empty" id="cartEmpty">
+      <span aria-hidden="true">♡</span>
+      <strong>Sua sacola está esperando.</strong>
+      <p>Escolha algo gostoso no cardápio para começar.</p>
+      <button class="text-button" id="backToMenu" type="button">Ver cardápio <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="cart-summary" id="cartSummary" hidden>
+      <div class="summary-row"><span>Subtotal dos itens</span><strong id="cartSubtotal">R$ 0,00</strong></div>
+      <div class="summary-row delivery-row"><span>Entrega</span><span>A confirmar</span></div>
+      <button class="button button-primary checkout-trigger" id="checkoutButton" type="button">Continuar pedido <span aria-hidden="true">→</span></button>
+      <p class="cart-footnote">O valor da entrega será confirmado pela loja no WhatsApp.</p>
+    </div>
+  </aside>
+
+  <dialog class="order-dialog" id="customizerDialog" aria-labelledby="customizerTitle">
+    <form id="customizerForm">
+      <div class="dialog-heading">
+        <div><span class="eyebrow eyebrow-dark">DO SEU JEITO</span><h2 id="customizerTitle">Monte seu açaí</h2></div>
+        <button class="icon-button" type="button" data-close-dialog="customizerDialog" aria-label="Fechar">×</button>
+      </div>
+      <label class="field-label" for="customBase">Escolha a base</label>
+      <select class="form-control" id="customBase" name="base">
+        <option value="Açaí">Açaí</option>
+        <option value="Cupuaçu">Cupuaçu</option>
+        <option value="Açaí com cupuaçu">Açaí com cupuaçu</option>
+      </select>
+      <fieldset class="size-options">
+        <legend class="field-label">Escolha o tamanho</legend>
+        <label><input type="radio" name="size" value="300 ml" data-price="18.9" checked><span><strong>300 ml</strong><small>R$ 18,90</small></span></label>
+        <label><input type="radio" name="size" value="500 ml" data-price="24.9"><span><strong>500 ml</strong><small>R$ 24,90</small></span></label>
+        <label><input type="radio" name="size" value="700 ml" data-price="31.9"><span><strong>700 ml</strong><small>R$ 31,90</small></span></label>
+      </fieldset>
+      <fieldset class="topping-options">
+        <legend class="field-label">Adicionais <span class="field-hint">opcionais</span></legend>
+        <label><input type="checkbox" name="topping" value="Granola" data-price="2"><span>Granola</span><small>+ R$ 2,00</small></label>
+        <label><input type="checkbox" name="topping" value="Banana" data-price="2"><span>Banana</span><small>+ R$ 2,00</small></label>
+        <label><input type="checkbox" name="topping" value="Morango" data-price="3"><span>Morango</span><small>+ R$ 3,00</small></label>
+        <label><input type="checkbox" name="topping" value="Leite em pó" data-price="3"><span>Leite em pó</span><small>+ R$ 3,00</small></label>
+        <label><input type="checkbox" name="topping" value="Paçoca" data-price="3"><span>Paçoca</span><small>+ R$ 3,00</small></label>
+        <label><input type="checkbox" name="topping" value="Creme de avelã" data-price="5"><span>Creme de avelã</span><small>+ R$ 5,00</small></label>
+      </fieldset>
+      <button class="button button-primary dialog-submit" type="submit">Adicionar à sacola <span id="customPrice">R$ 18,90</span></button>
+    </form>
+  </dialog>
+
+  <dialog class="order-dialog checkout-dialog" id="checkoutDialog" aria-labelledby="checkoutTitle">
+    <form id="checkoutForm">
+      <div class="dialog-heading">
+        <div><span class="eyebrow eyebrow-dark">QUASE LÁ</span><h2 id="checkoutTitle">Finalizar pedido</h2></div>
+        <button class="icon-button" type="button" data-close-dialog="checkoutDialog" aria-label="Fechar">×</button>
+      </div>
+      <label class="field-label" for="customerName">Seu nome</label>
+      <input class="form-control" id="customerName" name="customerName" autocomplete="name" placeholder="Como podemos te chamar?" required>
+      <fieldset class="delivery-options">
+        <legend class="field-label">Como prefere receber?</legend>
+        <label><input type="radio" name="orderType" value="Entrega" checked><span>Entrega</span></label>
+        <label><input type="radio" name="orderType" value="Retirada"><span>Retirada</span></label>
+      </fieldset>
+      <div class="address-field" id="addressField">
+        <label class="field-label" for="deliveryAddress">Endereço de entrega</label>
+        <textarea class="form-control" id="deliveryAddress" name="deliveryAddress" rows="2" placeholder="Rua, número, bairro e complemento" required></textarea>
+      </div>
+      <label class="field-label" for="paymentMethod">Forma de pagamento</label>
+      <select class="form-control" id="paymentMethod" name="paymentMethod" required>
+        <option value="">Selecione</option>
+        <option>Pix</option>
+        <option>Cartão na entrega/retirada</option>
+        <option>Dinheiro</option>
+      </select>
+      <label class="field-label" for="orderNotes">Observações <span class="field-hint">opcional</span></label>
+      <textarea class="form-control" id="orderNotes" name="orderNotes" rows="2" placeholder="Algum detalhe para a loja?"></textarea>
+      <div class="checkout-total"><span>Subtotal dos itens</span><strong id="checkoutTotal">R$ 0,00</strong></div>
+      <p class="checkout-disclaimer">A entrega e o pagamento serão confirmados pela GVS no WhatsApp. Este site não processa pagamentos.</p>
+      <button class="button button-primary dialog-submit" type="submit">Enviar pedido pelo WhatsApp <span aria-hidden="true">↗</span></button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
